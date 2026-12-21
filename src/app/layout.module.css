@@ -1,0 +1,252 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--heading);
+  text-decoration: none;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.brandMark {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--primary);
+  color: white;
+}
+.demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--primary-deep);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.demo > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.publicHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  background: white;
+  padding: 8px max(16px, calc((100% - 1152px) / 2));
+  border-bottom: 1px solid var(--line);
+}
+.publicMain {
+  width: min(100%, 1184px);
+  margin: auto;
+  padding: 24px 16px 40px;
+}
+.sidebar,
+.desktopTitle {
+  display: none;
+}
+.header {
+  padding: 8px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 68px;
+}
+.headerIdentity,
+.headerActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.headerIdentity .team {
+  color: var(--primary-deep);
+}
+.headerActions .inbox {
+  position: relative;
+}
+.inbox span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  min-width: 20px;
+  padding: 0 4px;
+  font-size: 0.75rem;
+}
+.body {
+  min-width: 0;
+}
+.main {
+  width: min(100%, 1440px);
+  margin: auto;
+  padding: 24px 16px 40px;
+}
+.fieldShell {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.fieldShell .main :is(:global(.grid2), :global(.grid3), :global(.grid4), :global(.detailGrid)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fieldShell .main {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+.fieldNav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 36rem;
+  margin-inline: auto;
+  z-index: 4;
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+}
+.fieldNav a,
+.adminNav a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 650;
+  padding: 5px;
+  min-height: 49px;
+  border-radius: 8px;
+}
+.fieldNav a {
+  flex-direction: column;
+  justify-content: center;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.fieldNav a:hover,
+.adminNav a:hover,
+.fieldNav .active,
+.adminNav .active {
+  background: var(--mint);
+  color: var(--primary-deep);
+}
+.fieldNav .reportNav,
+.fieldNav .reportNav:hover {
+  background: var(--primary);
+  color: white;
+  margin: 0 2px;
+}
+.adminNav {
+  display: grid;
+  gap: 3px;
+}
+.adminNav a {
+  min-height: 44px;
+  padding: 8px 12px;
+  gap: 10px;
+}
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.safe {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 24px;
+}
+@media (max-width: 767px) and (max-height: 450px) {
+  .fieldShell:has(input:focus, textarea:focus, select:focus) .fieldNav {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .header {
+    padding-inline: 24px;
+  }
+  .main {
+    padding-inline: 24px;
+  }
+  .publicMain {
+    padding: 32px 24px 48px;
+  }
+  .fieldNav {
+    width: min(36rem, 100%);
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px 14px 0 0;
+  }
+}
+@media (min-width: 1024px) {
+  .adminShell {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-right: 1px solid var(--line);
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: auto;
+  }
+  .sidebarLabel {
+    font-size: 0.875rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    margin: 32px 0 8px;
+    padding-left: 8px;
+  }
+  .sidebarFoot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 24px;
+    overflow-wrap: anywhere;
+  }
+  .sidebarFoot small,
+  .desktopTitle {
+    display: block;
+  }
+  .desktopTitle {
+    color: var(--muted);
+    font-weight: 650;
+  }
+  .menu,
+  .mobileBrand {
+    display: none !important;
+  }
+  .main {
+    padding-inline: 32px;
+  }
+}

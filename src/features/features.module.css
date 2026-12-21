@@ -1,0 +1,244 @@
+.landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: clamp(24px, 5vw, 56px);
+  border-radius: 14px;
+  background: #dceee6;
+  border: 1px solid #c5dfd4;
+}
+.landingCopy {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.landingCopy h1 {
+  font-size: clamp(2rem, 4.3vw, 3.65rem);
+}
+.landingCopy p:not(:first-child) {
+  max-width: 44ch;
+}
+.heroPreview {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #cbe3d8;
+  border-radius: 14px;
+}
+.heroPreview > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: white;
+  border: 1px solid #b8d3c8;
+  padding: 8px;
+  border-radius: 10px;
+}
+.heroPreview small,
+.heroPreview strong {
+  display: block;
+}
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.roleCard {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-height: 195px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--body);
+  box-shadow: var(--shadow);
+}
+.roleCard:hover {
+  border-color: var(--primary);
+}
+.roleCard h3 {
+  font-size: 1.15rem;
+}
+.cardLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--primary);
+  font-weight: 700;
+}
+.footerNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding: 8px 0;
+}
+.accountRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.accountRow + .accountRow {
+  border-top: 1px solid var(--line);
+}
+.accountRow > div {
+  flex: 1;
+  min-width: 120px;
+  overflow-wrap: anywhere;
+}
+.spaced {
+  margin-top: 16px;
+}
+.failure {
+  margin: 32px auto;
+  padding: 16px;
+  max-width: 700px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.featureBanner {
+  border-radius: var(--radius);
+  padding: clamp(16px, 3vw, 32px);
+  display: grid;
+  gap: 16px;
+  background: #dceee6;
+  border: 1px solid #c5dfd4;
+}
+.kpi {
+  background: white;
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--body);
+  box-shadow: var(--shadow);
+}
+a.kpi:hover {
+  border-color: var(--primary);
+}
+.kpi strong {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.kpiLabel {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0 0 16px;
+  gap: 4px;
+  list-style: none;
+}
+.steps li {
+  border-top: 3px solid var(--line);
+  padding: 8px 2px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.steps li[aria-current='step'] {
+  border-color: var(--primary);
+  color: var(--primary-deep);
+}
+.splitActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.searchGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  align-items: end;
+}
+.optionList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.optionList button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.optionList button[aria-pressed='true'] {
+  background: var(--mint);
+  border-color: var(--primary);
+}
+.compare {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  background: #f5f8f6;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+.chartRows {
+  display: grid;
+  gap: 12px;
+}
+.chartTrack {
+  background: #e7eeeb;
+  height: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.chartBar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+}
+.routeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.routeRow strong {
+  flex: 1;
+  min-width: 120px;
+}
+.routeNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--primary-deep);
+  font-weight: 750;
+}
+@media (min-width: 768px) {
+  .landing {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}

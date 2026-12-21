@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanCoimbatore · Service design plan</title>
+<style>
+:root {font:16px/1.55 system-ui,"Nirmala UI",sans-serif;color:#334744;background:#f6f8f7;--ink:#142d2a;--green:#006653;--line:#d4e1dc;--muted:#536662}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+body {overflow-wrap:anywhere}
+h1,h2,h3,strong {color:var(--ink)}
+h1 {font-size:clamp(1.75rem,4.6vw,2.7rem);line-height:1.15;letter-spacing:-.035em;max-width:31ch}
+h2 {font-size:1.45rem;letter-spacing:-.02em;line-height:1.3}
+h3 {font-size:1.1rem;line-height:1.4}
+a {color:#1758b1;text-underline-offset:3px}
+button,select {font:inherit;color:var(--ink);background:white;border:1px solid #a9bdb5;border-radius:10px;padding:9px 14px;min-height:48px;max-width:100%;cursor:pointer}
+button {font-weight:650}
+button:hover,button[aria-pressed=true] {background:#e3f1ec;border-color:var(--green)}
+:focus-visible {outline:3px solid #1758b1;outline-offset:3px}
+.wrap {max-width:1060px;padding:0 28px;margin:auto}
+header {background:#fff;border-bottom:1px solid var(--line)}
+nav,.flex,.toolbar,.role {display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}
+nav {min-height:68px;padding:12px 0}
+nav strong {display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:-.02em}
+nav strong:before {content:'';height:22px;width:22px;display:inline-block;background:var(--green);border-radius:14px 2px;box-shadow:inset -6px 0 #87cfad}
+nav a {font-size:.9rem;color:var(--green);font-weight:650;text-decoration:none}
+nav a:hover {text-decoration:underline}
+.intro {display:grid;gap:12px;padding:36px 0 24px}
+.intro p {max-width:76ch}
+.kicker,small,.muted {color:var(--muted);font-size:.875rem}
+.kicker {font-weight:750;color:var(--green);letter-spacing:.09em;text-transform:uppercase}
+.toolbar {border:1px solid var(--line);padding:12px 16px;border-radius:14px;background:white}
+.toolbar label {font-weight:650;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.toolbar button {font-size:.925rem}
+#demo {padding:20px 0}
+.pair,.cols {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pair {align-items:start}
+.role {margin:0 2px 10px}
+.role strong {font-size:1.1rem}
+.phone {border-radius:20px;background:#fff;border:1px solid #bfd1c9;box-shadow:0 5px 15px #142d2a08;overflow:hidden}
+.phone .top {background:#edf4f1;padding:14px 20px;font-size:.9rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.phone .top strong {color:var(--green)}
+.phone h3 {font-size:1.4rem;letter-spacing:-.02em}
+.phone .content {padding:20px;display:grid;gap:14px}
+.phone .item {display:grid;gap:4px}
+.phone .card {border:1px solid var(--line);background:#f6f8f7;border-radius:12px;padding:16px;display:grid;gap:6px}
+.phone button {width:100%;min-height:52px;color:var(--green)}
+.phone button.main {background:var(--green);border-color:var(--green);color:white}
+.phone button.main:hover {background:#004b3c}
+.phone .minor {border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.status {font-weight:700;display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:#114f89}
+.status:before {content:'';width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.status.warn {color:#895117}
+.status.ok {color:var(--green)}
+.phone:lang(ta) {line-height:1.65}
+.phone:lang(ta) h3 {letter-spacing:normal;line-height:1.55}
+.phone select {width:100%;margin-top:6px}
+.phone .counter {font-size:.875rem;font-weight:600;color:var(--muted)}
+.note {background:#e5f0eb;border-radius:14px;margin-top:16px;padding:18px 20px;display:grid;gap:8px}
+.note .flex {justify-content:flex-start}
+.note p {max-width:82ch}
+section.chapter {border-top:1px solid var(--line);padding:32px 0;display:grid;gap:18px}
+.chapter > p, .chapter li {max-width:85ch}
+.cols article {padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;gap:12px;align-content:start}
+ul,ol {margin:0;padding-left:20px}
+li+li {margin-top:10px}
+table {width:100%;border-collapse:collapse;text-align:left}
+th,td {padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th {font-weight:700;background:#e5f0eb;color:var(--ink)}
+td:first-child {color:var(--ink);font-weight:650;width:23%}
+details {background:white;border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary {font-weight:700;cursor:pointer;padding:14px 0;color:var(--ink)}
+details[open] {padding-bottom:16px}
+.foot {padding-bottom:36px;font-size:.9rem}
+@media(max-width:740px) {
+.wrap {padding:0 16px}
+.intro {padding-top:24px}
+.pair,.cols {grid-template-columns:minmax(0,1fr);gap:18px}
+.phone .content,.phone .top {padding:16px}
+.toolbar {padding:12px}
+.toolbar label,.toolbar select {width:100%}
+nav .flex {gap:10px}
+table,tbody,td,tr {display:block}
+thead {display:none}
+tr {border-bottom:1px solid var(--line);padding:12px 0}
+td,td:first-child {padding:3px 0;border:0;width:100%}
+td[data-label]:before {content:attr(data-label) " · ";font-weight:650;color:var(--green)}
+}
+@media print {
+body {background:white;font-size:10pt}
+.toolbar,nav .flex {display:none}
+article,.phone,tr {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><strong>CleanCoimbatore</strong><div class="flex"><a href="#demo">Try the flow</a><a href="#plan">Screen plan</a><a href="#pilot">Pilot checks</a></div></nav></div></header>
+<main class="wrap">
+<div class="intro">
+<div class="kicker">Proposed mobile experience · Coimbatore</div>
+<h1>Report a missed pickup in two taps.</h1>
+<p>Meena confirms her saved pickup point. Ravi sees one job for the crew. Try both views below and watch the same receipt update as the work progresses.</p>
+<small>Interactive design study · Sample stops, times and assignments · No reports are sent</small>
+</div>
+<div class="toolbar">
+<label>Try a situation<select id="scenario"><option value="ready">Missed pickup</option><option value="duplicate">Another resident already reported it</option><option value="wait">No vehicle available</option><option value="hold">Supervisor pauses the job</option><option value="block">Crew cannot reach the gate</option><option value="dispute">Marked collected, still missed</option></select></label>
+<div class="flex"><button id="lang" lang="ta">தமிழ்</button><button id="reset">Restart</button></div>
+</div>
+<section id="demo" aria-label="Interactive mobile examples">
+<div class="pair">
+<div><div class="role"><strong>Citizen · Meena</strong><small>Saved pickup point</small></div><div class="phone" id="citizen"></div></div>
+<div><div class="role"><strong>Employee · Ravi</strong><small>Shared crew task</small></div><div class="phone" id="employee"></div></div>
+</div>
+<div id="supervisor" class="note" aria-live="polite"></div>
+</section>
+<section class="chapter" id="plan">
+<h2>Start with the pickup point</h2>
+<p>The current home screen chooses a visit from the resident’s whole service area. On a long road that can mean showing the wrong stop. Save the place where waste is handed over, such as the apartment gate, a lane entrance or a shared collection point. Show the street and locality every time.</p>
+<div class="cols">
+<article><h3>What the resident chooses</h3>
+<p>Search by locality, street, or a familiar landmark in Tamil or English. Support aliases such as “RS Puram”, “R.S. Puram” and “ஆர். எஸ். புரம்”. Show matching streets with locality and pickup point, then ask once to save the selection.</p>
+<p><strong>Change for this report</strong> lets someone report waste elsewhere without overwriting their home. If the location is missing, collect a landmark and send it for location review. Never guess a ward or dispatch to the nearest text match.</p></article>
+<article><h3>What the service resolves</h3>
+<p>Map a stable pickup-point ID to a street segment, ward, zone and eligible crew coverage. Each scheduled visit needs its own ID, date, window and collection type. Keep the street and stop lists usable without GPS. Place the existing map placeholder after the list.</p>
+<p>CCMC lists East, West, North, South and Central zones. Use a maintained directory with effective dates. Confirm the boundaries and actual collection beats with the local team before using live addresses. <a href="https://www.ccmc.gov.in/index.php/mainadministration/zonal-assistant-commissioners">CCMC zones</a> · <a href="https://www.ccmc.gov.in/index.php/createpage/delimitation-of-ward">Ward lookup and maps</a></p></article>
+</div>
+</section>
+<section class="chapter">
+<h2>Citizen · Home, Report, My reports</h2>
+<p>Keep the language switch, inbox and account accessible in the header. Put rewards and preferences under Account. Reuse the existing screens and deep links, with three everyday destinations in the bottom bar.</p>
+<table>
+<thead><tr><th>Screen</th><th>What comes first</th><th>What happens next</th></tr></thead><tbody>
+<tr><td>C01 · Home</td><td>The saved point, today’s service window, collection type if verified, and latest open report.</td><td>After the window, offer <strong>Report missed pickup</strong>. If it is still open, show the end time and a way to report a problem. If the visit is marked complete, offer <strong>Still missed?</strong> Never borrow a different street’s window.</td></tr>
+<tr><td>C02 · Report</td><td>For a known missed visit, show one short confirmation with the place, date and service. Allow correction, a photo or an optional note.</td><td>Confirm once to issue the receipt. Build the description from the selected facts. Keep the full form for unclear cases. A location or schedule mismatch goes to review with a receipt. An open report for this same resident and visit opens tracking first.</td></tr>
+<tr><td>C02 · Another issue</td><td>Show labelled choices for a full bin, dumped waste, waste piling up and “Something else”. Keep the current location editable.</td><td>Ask only for missing details. For example, ask which side of a road the pile is on. Keep a visible text alternative to photos. Route unusual waste types for supervisor triage until the responsible service is verified.</td></tr>
+<tr><td>C03 · My reports</td><td>Open receipts first. Show issue, pickup point, last update and plain status. Put past reports and filters one level down.</td><td>Search by receipt or street. Keep a first-report action in the empty state. Merge repetitive notifications into a single update per incident for that resident.</td></tr>
+<tr><td>C04 · Receipt</td><td>Receipt ID, current state, public explanation and most recent update first. Put original details, attachment and timeline below.</td><td>After resolution, ask <strong>Was it collected?</strong> Yes opens optional feedback. No creates a follow-up for review linked to the original receipt. Preserve completed history and hide other residents’ details.</td></tr>
+<tr><td>C05 · Rewards</td><td>Optional preview under Account.</td><td>Keep sample points clearly labelled. Reporting, following up and tracking always work independently of rewards.</td></tr>
+</tbody></table>
+<p><strong>Timing rule.</strong> A future visit can never be submitted as today’s missed pickup. Offer the previous visit or let the resident choose the correct day. If the timetable is unavailable, say so and let the resident report what happened. A recorded visit and a resident dispute can coexist.</p>
+</section>
+<section class="chapter">
+<h2>Employee · Today, Stops, History</h2>
+<p>Use one large action where the thumb can reach it. Route and schedule share the Stops destination. The header carries the crew, vehicle, language, alerts and account. Keep private resident information off the work screen.</p>
+<table><thead><tr><th>Screen</th><th>What comes first</th><th>What happens next</th></tr></thead><tbody>
+<tr><td>E01 · Today</td><td>In-progress work first, otherwise the next eligible stop in saved order. Show pickup or complaint, landmark, window, and a one-line instruction.</td><td>Tap <strong>Start work</strong> right on the card. List remaining stops below. Show counts in one line. Keep completed, blocked and withdrawn jobs out of the pending list. Show work carried over from yesterday explicitly.</td></tr>
+<tr><td>E02 · Work</td><td>While active, show <strong>Collected</strong> and <strong>Couldn’t collect</strong>. Show only outcomes appropriate to that job, for example “Bin emptied”.</td><td>Confirm a standard outcome in two taps from active work. Use the chosen outcome to generate the note, with optional evidence. A problem takes three taps for a standard reason. Require extra text for Other. Show the next stop only after the save succeeds.</td></tr>
+<tr><td>E03 · Stops</td><td>Numbered list with the current stop pinned and the next street visible. Keep the map placeholder collapsed and the assigned vehicle preselected.</td><td>Use the saved order across Today and Stops. A new complaint cannot replace a stop in progress. Show a visible change message when an assignment moves or is revoked.</td></tr>
+<tr><td>E04 · Schedule</td><td>Today and the next working day under Stops. Show each planned visit and outcome.</td><td>Overdue visits without records need supervisor verification. Completing a complaint never writes a routine pickup log. Separate two jobs at the same gate by type and time.</td></tr>
+<tr><td>E05 · History</td><td>Read-only completed and blocked jobs grouped by day.</td><td>Show time, place, outcome and saved evidence for the authorized crew. A failed save keeps the worker’s entry available for retry. A withdrawn task cannot be completed.</td></tr>
+</tbody></table>
+</section>
+<section class="chapter">
+<h2>Supervisor · Exceptions first</h2>
+<p>Keep automatic assignment for clear incidents. Priya starts with the decisions that need a person. Each row shows location, time waiting, receipt count, current state, crew, vehicle and the next available action.</p>
+<div class="cols">
+<article><h3>Queue and monitoring · A01–A04</h3>
+<ul><li><strong>Location unclear or possible match.</strong> Compare pickup point, service, time and evidence. Confirm a link or keep incidents separate. Show the reason for the suggestion.</li>
+<li><strong>Awaiting assignment.</strong> Show missing crew, worker or vehicle. Retry on a relevant change. Keep one active task per incident.</li>
+<li><strong>Blocked or disputed.</strong> Show the crew reason privately. Check the original service log, release appropriate work or choose a replacement.</li>
+<li><strong>On hold.</strong> Show the reason and owner. Require manual release or replacement. Retain every previous assignment and reject stale work.</li></ul></article>
+<article><h3>Operations · A05–A10</h3>
+<ul><li><strong>Employees and vehicles.</strong> Maintain shifts, on-duty workers, crew coverage, vehicle eligibility and availability. Preserve history when teams change.</li>
+<li><strong>Schedules and routes.</strong> Manage dated pickup points, service types, exceptions and route order. Validate double bookings and lock current stops.</li>
+<li><strong>Analytics.</strong> Count receipts, incidents, crew tasks and routine visits separately. Track time waiting, repeated misses by point, blocked jobs and disputed outcomes.</li>
+<li><strong>Settings.</strong> Maintain bilingual labels, aliases, ward directory version and escalation ownership. Keep scenario controls and reset in the demo.</li></ul></article>
+</div>
+<details open><summary>Which complaints should share a task?</summary>
+<p>The current missed-pickup rule uses street and date. In the pilot, require the same scheduled visit and pickup point, or an explicitly verified shared service segment. Two apartment gates on the same road can have different missed pickups. Two people at the same gate reporting the same visit get separate receipts and one crew task.</p>
+<p>For other waste, check the specific site, waste type and time. A standard description generated by a button is weak evidence. Keep uncertain matches separate for review. An open hold also applies to a newly linked receipt.</p>
+</details>
+<details><summary>How crew selection should work</summary>
+<p>Filter by confirmed coverage and current shift, available worker, and a suitable available vehicle. Keep the current fewest-open-tasks rule and stable ID tie-breaks for eligible crews. Count active work once per crew task. Verify the local rule for urgent work before changing route order. Use an explicit handoff when coverage changes during a shift.</p>
+</details>
+</section>
+<section class="chapter">
+<h2>Shared experience · S01–S06</h2>
+<div class="cols">
+<article><h3>Language and access</h3><p>Keep the demo selector and role switch available for evaluation. A live service should open the resident experience directly and give staff a separate secure entry. Remember the chosen language. Keep account, saved location, help and alert preferences together. Return people to their own home from a missing or restricted record.</p>
+<p>Tamil and English cover navigation, errors, statuses and alerts. Keep user-entered text intact. Use street aliases and stable IDs across languages. Have local speakers review the draft Tamil and test it with workers in the field.</p></article>
+<article><h3>Outdoor and weak-signal use</h3><p>Use 16–18 px body text, 52 px primary buttons, visible keyboard focus, plain labels and icons with text. Check Tamil wrapping and enlarged text on 320–360 px screens. Keep actions clear of the keyboard and bottom navigation.</p>
+<p>For a connected pilot, distinguish <strong>Saved on device</strong>, <strong>Sending</strong> and <strong>Confirmed</strong>. Keep drafts after failure. Recheck task ownership on reconnect before saving outcomes. Only show a confirmed receipt or completion after acknowledgement.</p></article>
+</div>
+<p>CCMC describes phone and web grievance intake and status tracking. Keep a help path for assisted reporting. If an official integration is agreed later, retain the municipal reference separately from the app receipt. <a href="https://www.ccmc.gov.in/index.php/cat-department/e-gov">CCMC grievance workflow</a></p>
+</section>
+<section class="chapter" id="pilot">
+<h2>Delivery and pilot checks</h2>
+<ol>
+<li><strong>First frontend pass.</strong> Save a sample pickup point, simplify the two navigation bars and build the two-tap missed-visit confirmation. Preserve existing deep links, privacy checks, retry and full forms. Use structured fields for standard reports and outcomes. Keep free-text validation for custom entries.</li>
+<li><strong>Field workflow.</strong> Start on Today, add standard completion and problem choices, surface changed assignments immediately, and move scheduling into Stops. Run the existing Meena → Ravi → Meena and stale-assignment tests plus cases for two gates, two service windows, unresolved locations and Tamil input.</li>
+<li><strong>Before a local pilot.</strong> Confirm pickup points, boundaries, beat coverage, service calendars, waste categories, escalation ownership and response targets with the responsible operations team. Test one apartment gate, a narrow residential lane and a commercial frontage. Use verified service data, secure access and server-backed records before accepting real reports.</li>
+</ol>
+<table><thead><tr><th>Proposed target</th><th>How to measure it</th></tr></thead><tbody>
+<tr><td>2 citizen taps</td><td>From Home to a receipt for a known elapsed visit, with zero required keyboard entry. Aim for 15 seconds or less.</td></tr>
+<tr><td>3 worker taps</td><td>Start, choose the standard outcome and confirm. Measure interaction time separately from time spent collecting waste. Aim for at most 10 seconds after collection.</td></tr>
+<tr><td>9 of 10 unaided</td><td>Test each role with ten people, covering both languages. Ask participants to find the right location, finish the main flow and explain what happened. Record errors and hesitation, then retest after changes.</td></tr>
+<tr><td>Zero false closures</td><td>Test two crews sharing a device, a connection drop, a delayed retry, a revoked assignment and a disputed pickup. Require zero duplicate active tasks, cross-account leaks or accidental closures of routine visits.</td></tr>
+</tbody></table>
+</section>
+<p class="foot">The preview demonstrates selected interactions. All times, gate names and job outcomes are illustrative. The targets above are proposed usability goals. Local schedules, field policies and real-world performance still need validation.</p>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const scenario = byId('scenario');
+let tamil = false;
+let state = 'home';
+let gate = 0;
+let changing = false;
+let taskNumber = 304;
+const say = (en, ta) => tamil ? ta : en;
+const action = (id, label, css='main') =>
+  '<button type="button" data-act="'+id+'" class="'+css+'">'+label+'</button>';
+const badge = (text,tone='') => '<span class="status '+tone+'">'+text+'</span>';
+const title = text => '<h3 tabindex="-1">'+text+'</h3>';
+const card = text => '<div class="card">'+text+'</div>';
+const text = value => '<p>'+value+'</p>';
+const sub = value => '<small>'+value+'</small>';
+const heading = (name,date) => '<div class="top"><strong>'+name+'</strong><span>'+date+'</span></div>';
+const gates = () => [say('Apartment gate A','அடுக்குமாடிக் குடியிருப்பு வாயில் A'),say('Apartment gate B','அடுக்குமாடிக் குடியிருப்பு வாயில் B')];
+const point = () => '<div class="item"><strong>'+gates()[gate]+'</strong>'+text(say('Ramachandra Road, R.S. Puram','ராமச்சந்திரா சாலை, ஆர். எஸ். புரம்'))+'</div>';
+function render(focus) {
+  const mode = scenario.value;
+  const matched = mode==='duplicate' && gate===0;
+  const dispute = mode==='dispute';
+  const received = !['home','review'].includes(state);
+  const date = say('12 Oct · 10:30 am','12 அக். · காலை 10:30');
+  const taskId = 'T-' + taskNumber;
+  const windowLabel = say('Today · 7:00–8:00 am','இன்று · காலை 7:00–8:00');
+  const normal = say('Missed pickup','குப்பை சேகரிக்கப்படவில்லை');
+  const current = ['active','confirm','problem'].includes(state);
+  const status = {
+    assigned:[say('Assigned','குழு நியமிக்கப்பட்டது'),say('A crew has your report.','உங்கள் புகார் குழுவிடம் ஒப்படைக்கப்பட்டது.')],
+    active:[say('In progress','பணி நடைபெறுகிறது'),say('The crew has started work.','குழு பணியைத் தொடங்கியுள்ளது.')],
+    wait:[say('Awaiting assignment','குழு ஒதுக்கக் காத்திருக்கிறது'),say('We’ll update you when a crew is ready.','குழு தயாரானதும் உங்களுக்குத் தெரிவிப்போம்.'),'warn'],
+    held:[say('On hold','தற்காலிகமாக நிறுத்தப்பட்டுள்ளது'),say('A supervisor has paused the work. Your report stays open.','மேற்பார்வையாளர் பணியை நிறுத்தியுள்ளார். உங்கள் புகார் நிலுவையில் உள்ளது.'),'warn'],
+    blocked:[say('Under review','பரிசீலனையில் உள்ளது'),say('The crew could not reach the gate. A supervisor will check access.','குழுவால் வாயிலை அடைய முடியவில்லை. மேற்பார்வையாளர் சரிபார்ப்பார்.'),'warn'],
+    disputed:[say('Under review','பரிசீலனையில் உள்ளது'),say('A supervisor will check the collection record.','மேற்பார்வையாளர் சேகரிப்புப் பதிவைச் சரிபார்ப்பார்.'),'warn'],
+    resolved:[say('Resolved','தீர்க்கப்பட்டது'),say('The crew confirmed collection at your gate.','உங்கள் வாயிலில் குப்பை சேகரிக்கப்பட்டதை குழு உறுதிப்படுத்தியது.'),'ok'],
+    followup:[say('Follow-up requested','மீண்டும் ஆய்வு கோரப்பட்டது'),say('A supervisor will check your original report.','மேற்பார்வையாளர் உங்கள் புகாரை மீண்டும் சரிபார்ப்பார்.'),'warn']
+  };
+  const stage = status[current?'active':state];
+  const change = action('change',say('Change pickup point','சேகரிப்பு இடத்தை மாற்று'),'minor');
+  const cancel = action('cancel',say('Back','பின்செல்'),'');
+  let citizen;
+  if(changing) {
+    citizen = title(say('Choose a pickup point','சேகரிப்பு இடத்தைத் தேர்ந்தெடுக்கவும்'))+
+      text(say('Ramachandra Road, R.S. Puram','ராமச்சந்திரா சாலை, ஆர். எஸ். புரம்'))+
+      gates().map((name,i)=>action('gate'+i,name,i===gate?'main':'')).join('')+cancel;
+  } else if(state==='home') {
+    citizen = title(say('Today’s pickup','இன்றைய குப்பை சேகரிப்பு'))+
+      point()+card(badge(dispute?say('Recorded as collected','சேகரித்ததாகப் பதிவு செய்யப்பட்டது'):say('Pickup window ended','சேகரிப்பு நேரம் முடிந்தது'),dispute?'ok':'warn')+text(windowLabel))+
+      action('review',dispute?say('Still missed?','குப்பை இன்னும் எடுக்கப்படவில்லையா?'):say('Report missed pickup','குப்பை எடுக்காததைப் புகாரளி'))+change;
+  } else if(state==='review') {
+    citizen = title(say('Was this pickup missed?','இங்கு குப்பை சேகரிக்கப்படவில்லையா?'))+
+      card(point()+text(windowLabel))+change+
+      action('send',say('Yes, send report','ஆம், புகாரை அனுப்பு'))+cancel;
+  } else {
+    citizen = title(say('Your receipt','உங்கள் புகார் எண்')+' · R-107')+card(badge(stage[0],stage[2])+text(stage[1]))+point()+sub(normal+' · '+windowLabel);
+    if(state==='resolved') citizen+=action('followup',say('Still not collected?','இன்னும் சேகரிக்கப்படவில்லையா?'),'');
+  }
+  let employee;
+  const job = card(badge(say('Complaint · Missed pickup','புகார் · குப்பை சேகரிக்கப்படவில்லை'))+point()+sub(say('West crew · Van 01','மேற்கு குழு · வாகனம் 01')));
+  if(state==='assigned') {
+    employee = title(say('Next stop','அடுத்த இடம்'))+job+
+      action('start',say('Start work','பணியைத் தொடங்கு'))+
+      sub(say('One shared task · ','குழுவுக்கு ஒரு பணி · ')+taskId);
+  } else if(state==='active') {
+    employee = title(say('Work in progress','பணி நடைபெறுகிறது'))+job+
+      action('confirm',say('Collected','சேகரிக்கப்பட்டது'))+
+      action('problem',say('Couldn’t collect','சேகரிக்க முடியவில்லை'),'');
+  } else if(state==='confirm') {
+    employee = title(say('Confirm collection','சேகரிப்பை உறுதிப்படுத்து'))+job+
+      text(say('Waste collected at this gate.','இந்த வாயிலில் குப்பை சேகரிக்கப்பட்டது.'))+
+      action('done',say('Confirm collection','சேகரித்ததை உறுதிப்படுத்து'))+cancel;
+  } else if(state==='problem') {
+    employee = title(say('What stopped you?','என்ன தடை?'))+
+      point()+action('access',say('Gate locked','வாயில் பூட்டப்பட்டுள்ளது'))+action('access',say('Entrance blocked','நுழைவாயிலில் தடை'), '')+cancel;
+  } else {
+    let summary = say('No new complaint','புதிய புகார் இல்லை');
+    let detail = say('New work will appear here.','புதிய பணிகள் இங்கே தோன்றும்.');
+    if(state==='held') {
+      summary=say('Task withdrawn','பணி திரும்பப் பெறப்பட்டது');
+      detail=say('Your stop list has changed.','உங்கள் பணிப் பட்டியல் மாறியுள்ளது.');
+    } else if(['resolved','followup'].includes(state)) {
+      summary=say('Collection saved','சேகரிப்பு பதிவு செய்யப்பட்டது');
+      detail=say('The complaint task is complete.','புகார் தொடர்பான பணி முடிந்தது.');
+    } else if(state==='blocked') {
+      summary=say('Problem sent','தடை தெரிவிக்கப்பட்டது');
+      detail=say('The supervisor will check access.','மேற்பார்வையாளர் சரிபார்ப்பார்.');
+    } else if(!received && mode==='duplicate') {
+      summary=say('Assigned · T-304','பணி ஒதுக்கப்பட்டது · T-304');
+      detail=say('One pickup complaint at gate A.','வாயில் A இல் ஒரு புகார்.');
+    }
+    employee=title(summary)+text(detail)+card(badge(say('Routine pickup','வழக்கமான சேகரிப்பு'),'ok')+
+      text(say('Next scheduled stop · 11:00 am','அடுத்த சேகரிப்பு · காலை 11:00'))+
+      sub(say('Separate collection record','தனி சேகரிப்புப் பதிவு')));
+  }
+  const guidance = {
+    ready:'Try “Report missed pickup” and confirm the saved point. The crew receives the job automatically.',
+    duplicate:'Gate A already has an assigned complaint. Submit a second receipt for the same visit to see the single shared task. Gate B is a distinct pickup point.',
+    wait:'Submit the report with the vehicle unavailable. Restore vehicle availability here to see the job appear automatically.',
+    hold:'Submit the report, then pause the task here before the crew finishes. Releasing the hold makes it eligible again.',
+    block:'Submit the report and start work. Choose “Couldn’t collect” and select the access problem.',
+    dispute:'A routine visit was recorded as complete. Report the missed pickup to send the discrepancy to a supervisor.'
+  };
+  let admin = guidance[mode];
+  let controls = '';
+  if(state==='assigned' || current) {
+    admin = (matched?'Two receipts · One incident · One crew task. ':mode==='duplicate'?'Two different gates · Two separate incidents. Ravi is viewing the new job for gate B. ':'One receipt · One incident · One crew task. ')+
+      'The sample West crew has an available worker and vehicle. '+(mode==='block'?'Try the access problem on Ravi’s screen.':'The routine visit keeps its own record.');
+    if(mode==='hold') controls=action('pause','Pause assignment','');
+  } else if(state==='wait') {
+    admin='No eligible vehicle is available. The complaint is queued for automatic retry.';
+    controls=action('retry','Restore vehicle','');
+  } else if(state==='held') {
+    admin='The supervisor paused this task for a site check. Resource changes alone cannot restart it.';
+    controls=action('retry','Release hold','');
+  } else if(state==='blocked') {
+    admin='The crew reported an access problem. Check access before replacing the blocked assignment.';
+    controls=action('retry','Access confirmed · Reassign','');
+  } else if(state==='disputed'||state==='followup') {
+    admin='Review the service record and the resident’s update. Preserve the original outcome and dispatch a follow-up if needed.';
+    controls=action('retry','Confirm follow-up visit','');
+  } else if(state==='resolved') {
+    admin='The crew recorded collection. Linked receipts now show Resolved. The separate routine log is unchanged.';
+  }
+  const phones = {citizen:heading(say('Meena','மீனா'),date)+ '<div class="content">'+citizen+'</div>',
+    employee:heading(say('Ravi · West crew','ரவி · மேற்கு குழு'),date)+'<div class="content">'+employee+'</div>'};
+  for(const id in phones) {
+    byId(id).lang = tamil?'ta':'en';
+    byId(id).innerHTML=phones[id];
+  }
+  byId('supervisor').innerHTML='<strong>Supervisor view</strong>'+text(admin)+(controls?'<div class="flex">'+controls+'</div>':'');
+  byId('lang').textContent=tamil?'English':'தமிழ்';
+  byId('lang').lang=tamil?'en':'ta';
+  if(focus) byId(focus).querySelector('h3').focus({preventScroll:true});
+}
+function restart() {
+  gate=0;
+  taskNumber=304;
+  changing=false;
+  state='home';
+  render();
+}
+byId('lang').onclick=()=>{tamil=!tamil;render()};
+byId('reset').onclick=restart;
+scenario.onchange=restart;
+byId('demo').addEventListener('click',e=>{
+  const act=e.target.closest('button')?.dataset.act;
+  if(!act)return;
+  if(act==='change')changing=true;
+  else if(act.startsWith('gate')) {gate=Number(act.slice(-1));changing=false}
+  else if(act==='cancel') {
+    if(changing)changing=false;
+    else state=state==='review'?'home':'active';
+  } else if(act==='send') {
+    if(scenario.value==='duplicate' && gate===1)taskNumber++;
+    state=scenario.value==='wait'?'wait':scenario.value==='dispute'?'disputed':'assigned';
+  } else if(act==='retry') {
+    if(['held','blocked','followup'].includes(state))taskNumber++;
+    state='assigned';
+  }
+  else state=({review:'review',start:'active',confirm:'confirm',done:'resolved',problem:'problem',access:'blocked',pause:'held',followup:'followup'})[act];
+  render(e.target.closest('.phone')?.id || 'employee');
+});
+for(const table of document.querySelectorAll('table')){
+  const names=[...table.querySelectorAll('th')].map(el=>el.textContent);
+  for(const row of table.tBodies[0].rows)for(const cell of row.cells)if(cell.cellIndex)cell.dataset.label=names[cell.cellIndex];
+}
+render();
+</script>
+</body>
+</html>
